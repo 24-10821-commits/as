@@ -1,0 +1,264 @@
+/* ==========================================================================
+   ArchLCA Custom CSS Styles & Utilities (Tailwind Overrides & Extras)
+   ========================================================================== */
+
+/* Custom Scrollbar for Sleek Dark Theme */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #080B11;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #1e293b;
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #3B82F6;
+}
+
+/* CAD Blueprint Grid Background */
+.blueprint-grid {
+    background-color: #080B11;
+    background-image: 
+        radial-gradient(circle at center, rgba(59, 130, 246, 0.04) 0%, transparent 80%),
+        linear-gradient(rgba(51, 65, 85, 0.15) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(51, 65, 85, 0.15) 1px, transparent 1px);
+    background-size: 100% 100%, 30px 30px, 30px 30px;
+    background-position: center;
+}
+
+/* Glassmorphism Panel Base */
+.glass-panel {
+    background: rgba(13, 19, 33, 0.75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(51, 65, 85, 0.4);
+}
+
+.glass-panel-light {
+    background: rgba(30, 41, 59, 0.4);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Custom Range Input Styling */
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+    background: #1e293b;
+    height: 6px;
+    border-radius: 3px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    margin-top: -5px; /* Centers thumb on track in Chrome */
+    background-color: #3B82F6;
+    height: 16px;
+    width: 16px;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.6);
+    transition: all 0.1s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+    background-color: #60A5FA;
+    transform: scale(1.1);
+}
+
+/* Radar Chart Custom Styling Wrapper */
+.recharts-polar-grid-angle line,
+.recharts-polar-grid-concentric path {
+    stroke: rgba(148, 163, 184, 0.15) !important;
+}
+
+.recharts-polar-angle-axis-text tspan {
+    fill: #94A3B8 !important;
+    font-size: 11px !important;
+}
+
+.recharts-legend-item-text {
+    color: #cbd5e1 !important;
+    font-size: 12px !important;
+}
+
+.recharts-tooltip-wrapper {
+    outline: none !important;
+}
+
+/* Animation Utilities */
+.animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .4; }
+}
+
+.terminal-cursor {
+    display: inline-block;
+    width: 8px;
+    height: 15px;
+    background: #10B981;
+    margin-left: 4px;
+    animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+    from, to { background-color: transparent }
+    50% { background-color: #10B981; }
+}
+
+/* 3D Canvas grab styling */
+#canvas-holder canvas {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+}
+
+/* ==========================================================================
+   Print Layout Stylesheet (For PDF Report Export)
+   ========================================================================== */
+.print-only {
+    display: none;
+}
+
+@media print {
+    /* Hide everything on the normal screen layout */
+    #root {
+        display: none !important;
+    }
+
+    body, html {
+        background: #ffffff !important;
+        color: #0F172A !important;
+        height: auto !important;
+        overflow: visible !important;
+        font-family: 'Inter', 'Noto Sans KR', sans-serif;
+    }
+
+    .print-only {
+        display: block !important;
+        background: #ffffff !important;
+        padding: 20px;
+        width: 100%;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    /* Print styling rules */
+    h1, h2, h3, h4 {
+        color: #0F172A !important;
+        font-family: 'Outfit', sans-serif !important;
+    }
+
+    .print-header {
+        border-bottom: 2px solid #0F172A;
+        padding-bottom: 12px;
+        margin-bottom: 20px;
+    }
+
+    .print-title {
+        font-size: 24px;
+        font-weight: 800;
+    }
+
+    .print-meta-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        font-size: 11px;
+        color: #475569;
+        margin-top: 8px;
+    }
+
+    .print-section {
+        margin-bottom: 24px;
+        page-break-inside: avoid;
+    }
+
+    .print-section h2 {
+        font-size: 16px;
+        font-weight: 700;
+        border-bottom: 1px solid #CBD5E1;
+        padding-bottom: 4px;
+        margin-bottom: 12px;
+    }
+
+    /* Print Tables */
+    .print-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 15px;
+        font-size: 12px;
+    }
+
+    .print-table th, .print-table td {
+        border: 1px solid #CBD5E1;
+        padding: 8px 12px;
+        text-align: left;
+    }
+
+    .print-table th {
+        background-color: #F8FAFC !important;
+        color: #0F172A !important;
+        font-weight: 600;
+    }
+
+    /* Structures Compare grid */
+    .print-compare-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .print-card {
+        border: 1px solid #E2E8F0;
+        border-radius: 6px;
+        padding: 12px;
+        font-size: 11px;
+        background: #F8FAFC;
+    }
+
+    .print-card-title {
+        font-weight: 700;
+        font-size: 12px;
+        margin-bottom: 6px;
+        border-bottom: 1px dashed #CBD5E1;
+        padding-bottom: 4px;
+    }
+
+    /* Highlight badge colors in print */
+    .print-badge {
+        display: inline-block;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 10px;
+        font-weight: 600;
+        background-color: #E2E8F0 !important;
+        color: #0F172A !important;
+    }
+
+    .print-footer {
+        border-top: 1px solid #CBD5E1;
+        padding-top: 10px;
+        font-size: 10px;
+        color: #64748B;
+        text-align: center;
+        margin-top: 30px;
+        page-break-before: always;
+    }
+}

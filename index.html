@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArchLCA - AI 기반 건물 생애주기 분석 & 의사결정 지원 플랫폼</title>
+    <!-- Google Fonts: Inter & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons for Dashboard -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- React & ReactDOM CDN -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    
+    <!-- Babel for on-the-fly JSX compilation in browser -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js" crossorigin></script>
+    
+    <!-- Tailwind CSS Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Three.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Three.js OrbitControls -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    
+    <!-- Recharts Dependencies (React and PropTypes) & Recharts UMD CDN -->
+    <script src="https://unpkg.com/prop-types@15.8.1/prop-types.min.js" crossorigin></script>
+    <script src="https://unpkg.com/recharts@2.10.3/umd/Recharts.js" crossorigin></script>
+    
+    <!-- Custom Style definitions -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans KR', 'sans-serif'],
+                        outfit: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        bim: {
+                            darkest: '#080B11',
+                            dark: '#0E131F',
+                            panel: 'rgba(15, 22, 42, 0.65)',
+                            border: 'rgba(51, 65, 85, 0.35)',
+                            borderLight: 'rgba(148, 163, 184, 0.15)',
+                            textMuted: '#94A3B8',
+                            accent: '#3B82F6', // Cyber Blue
+                            accentLight: '#60A5FA',
+                            emerald: '#10B981', // Neon Green
+                            amber: '#F59E0B', // Warning Amber
+                            rose: '#F43F5E', // Hazard Rose
+                            purple: '#A855F7', // Eco CLT Purple/Violet
+                        }
+                    },
+                    boxShadow: {
+                        'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.37)',
+                        'glow-blue': '0 0 15px rgba(59, 130, 246, 0.4)',
+                        'glow-emerald': '0 0 15px rgba(16, 185, 129, 0.4)',
+                        'glow-amber': '0 0 15px rgba(245, 158, 11, 0.4)',
+                        'glow-purple': '0 0 15px rgba(168, 85, 247, 0.4)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-bim-darkest text-gray-100 min-h-screen overflow-x-hidden select-none">
+    
+    <!-- React Root Entry -->
+    <div id="root">
+        <!-- Dashboard Preloader -->
+        <div class="flex flex-col items-center justify-center h-screen w-screen bg-bim-darkest">
+            <div class="relative w-24 h-24">
+                <div class="absolute inset-0 rounded-full border-4 border-bim-accent border-t-transparent animate-spin"></div>
+                <div class="absolute inset-2 rounded-full border-4 border-bim-emerald border-b-transparent animate-spin duration-1000"></div>
+                <div class="absolute inset-4 rounded-full border-4 border-bim-purple border-r-transparent animate-spin duration-700"></div>
+            </div>
+            <h1 class="mt-8 font-outfit text-2xl font-bold tracking-wider text-white">ArchLCA INITIALIZING...</h1>
+            <p class="mt-2 text-sm text-bim-textMuted tracking-widest animate-pulse">LOADING COGNITIVE LCA CALCULATOR ENGINE</p>
+        </div>
+    </div>
+
+    <!-- Main React App Script -->
+    <script type="text/babel" src="app.js"></script>
+</body>
+</html>
